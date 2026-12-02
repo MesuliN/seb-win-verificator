@@ -90,7 +90,7 @@ namespace Verificator.Views
 		public bool CanGenerateReference { get; set; }
 		public bool CanRemoveReferences { get; set; }
 		public bool CanVerify { get; set; }
-		public string Title => $"SEB {nameof(Verificator)} - Version {Constants.VERSION}";
+		public string Title => $"MUT Exam Browser {nameof(Verificator)} - Version {Constants.VERSION}";
 
 		public ObservableCollection<Configuration> Configurations { get; private set; }
 		public ObservableCollection<LogEntry> Log { get; private set; }
@@ -187,7 +187,7 @@ namespace Verificator.Views
 		private void ActivateAutoStart()
 		{
 			AutoStart = true;
-			AutoStartInfo = $"Auto-start SEB (using '{SelectedConfiguration.RelativePath}')";
+			AutoStartInfo = $"Auto-start MUT Exam Browser (using '{SelectedConfiguration.RelativePath}')";
 		}
 
 		private void ChangeLocalInstallation()
@@ -200,8 +200,8 @@ namespace Verificator.Views
 			}
 			else if (path != default)
 			{
-				logger.Error($"The selected directory '{path}' does not contain a Safe Exam Browser installation!");
-				dialog.ShowError($"The selected directory '{path}' does not contain a Safe Exam Browser installation!");
+				logger.Error($"The selected directory '{path}' does not contain a MUT Exam Browser installation!");
+				dialog.ShowError($"The selected directory '{path}' does not contain a MUT Exam Browser installation!");
 			}
 			else
 			{
@@ -212,7 +212,7 @@ namespace Verificator.Views
 		private void DeactivateAutoStart()
 		{
 			AutoStart = false;
-			AutoStartInfo = "Auto-start SEB (using the local client or default configuration)";
+			AutoStartInfo = "Auto-start MUT Exam Browser (using the local client or default configuration)";
 		}
 
 		private void GenerateReference()
@@ -307,7 +307,7 @@ namespace Verificator.Views
 				}
 				else if (path != default)
 				{
-					dialog.ShowError($"The selected file '{path}' does not contain a valid Safe Exam Browser reference!");
+					dialog.ShowError($"The selected file '{path}' does not contain a valid MUT Exam Browser reference!");
 				}
 				else
 				{
@@ -323,8 +323,8 @@ namespace Verificator.Views
 
 		private void LogStartupInformation()
 		{
-			logger.Log($"                                 SEB {nameof(Verificator)}, Version {Constants.VERSION}, Build {Constants.BUILD}");
-			logger.Log($"                                     Copyright © 2025 ETH Zürich, IT Services");
+			logger.Log($"                                 MUT Exam Browser {nameof(Verificator)}, Version {Constants.VERSION}, Build {Constants.BUILD}");
+			logger.Log($"                                     Copyright © 2026 Mangosuthu University of Technology");
 			logger.Log(string.Empty);
 			logger.Log($"# Application started at {DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}");
 			logger.Log($"# Running on {systemInfo.OperatingSystemInfo} with user '{Environment.UserName}'");
@@ -382,7 +382,7 @@ namespace Verificator.Views
 			}
 			else
 			{
-				InstallationInfo = "Could not find a Safe Exam Browser installation!";
+				InstallationInfo = "Could not find a MUT Exam Browser installation!";
 			}
 
 			CanChangePath = true;
@@ -426,7 +426,7 @@ namespace Verificator.Views
 			process.StartInfo.UseShellExecute = false;
 			process.StartInfo.WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
 
-			logger.Info($"Starting SEB with {(SelectedConfiguration == default ? "local client or default configuration" : $"'{SelectedConfiguration.AbsolutePath}'")}.");
+			logger.Info($"Starting MUT Exam Browser with {(SelectedConfiguration == default ? "local client or default configuration" : $"'{SelectedConfiguration.AbsolutePath}'")}.");
 
 			process.Start();
 		}
@@ -439,7 +439,7 @@ namespace Verificator.Views
 
 		private void UpdateLocalInstallation(string path, Platform platform, string version)
 		{
-			InstallationInfo = $"SEB {version} ({platform}) installed at ";
+			InstallationInfo = $"MUT Exam Browser {version} ({platform}) installed at ";
 			InstallationPath = path;
 			CanGenerateReference = true;
 			GenerateReferenceCommand.RaiseCanExecuteChanged();

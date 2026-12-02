@@ -33,6 +33,7 @@
             <RowDefinition Height="*" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
+        <Image Grid.RowSpan="4" Panel.ZIndex="10" Source="../Resources/MutWatermark.png" Opacity="0.06" MaxWidth="420" MaxHeight="240" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
         <Menu Grid.Row="0" Background="White" Height="20" VerticalAlignment="Top">
             <MenuItem Header="_File">
                 <MenuItem Header="_Exit" Command="{Binding ExitCommand}" InputGestureText="Alt+F4" />

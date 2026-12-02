@@ -63,7 +63,7 @@ namespace Verificator.Views
 				Title = title
 			};
 
-			dialog.Filters.Add(new CommonFileDialogFilter("SEB Reference File", Constants.REFERENCE_FILE_EXTENSION));
+			dialog.Filters.Add(new CommonFileDialogFilter("MUT Exam Browser Reference File", Constants.REFERENCE_FILE_EXTENSION));
 			path = default;
 
 			if (dialog.ShowDialog() == CommonFileDialogResult.Ok)

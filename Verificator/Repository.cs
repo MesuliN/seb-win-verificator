@@ -60,7 +60,7 @@ namespace Verificator
 					{
 						var reference = serializer.Deserialize(reader) as Installation;
 
-						logger.Info($"Found reference for SEB {reference.Version} ({reference.Platform}).");
+						logger.Info($"Found reference for MUT Exam Browser {reference.Version} ({reference.Platform}).");
 
 						yield return reference;
 					}
@@ -82,11 +82,11 @@ namespace Verificator
 
 			if (reference != default)
 			{
-				logger.Info($"Successfully loaded reference for SEB {reference.Version} ({reference.Platform}).");
+				logger.Info($"Successfully loaded reference for MUT Exam Browser {reference.Version} ({reference.Platform}).");
 			}
 			else
 			{
-				logger.Error($"The selected file '{path}' does not contain a valid Safe Exam Browser reference!");
+				logger.Error($"The selected file '{path}' does not contain a valid MUT Exam Browser reference!");
 			}
 
 			return reference != default;

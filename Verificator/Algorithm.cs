@@ -41,7 +41,7 @@ namespace Verificator
 				Version = GetVersion(path)
 			};
 
-			logger.Info($"Successfully generated reference for SEB {reference.Version} ({reference.Platform}).");
+			logger.Info($"Successfully generated reference for MUT Exam Browser {reference.Version} ({reference.Platform}).");
 
 			return reference;
 		}
@@ -61,7 +61,7 @@ namespace Verificator
 				platform = GetPlatform(path);
 				version = GetVersion(path);
 
-				logger.Info($"Found SEB {version} ({platform}) installed at '{path}'.");
+				logger.Info($"Found MUT Exam Browser {version} ({platform}) installed at '{path}'.");
 			}
 
 			return platform != default && version != default;
@@ -107,7 +107,7 @@ namespace Verificator
 				var installation = new Installation();
 				var root = AnalyzeDirectory(new DirectoryInfo(installationPath), installationPath);
 
-				logger.Info($"Verifying SEB {version} ({platform}) installed at '{installationPath}'...");
+				logger.Info($"Verifying MUT Exam Browser {version} ({platform}) installed at '{installationPath}'...");
 
 				return Compare(root, reference.Root).Skip(1);
 			}
